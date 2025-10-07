@@ -1,0 +1,9 @@
+.cache/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+_deps/
+cmake_install.cmake
+compile_commands.json
+bin/
+lib/
