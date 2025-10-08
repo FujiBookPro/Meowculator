@@ -148,3 +148,67 @@ TEST_CASE("Numbers can compare inclusively",
   REQUIRE_FALSE(i > j);
   REQUIRE_FALSE(i < j);
 }
+
+TEST_CASE("Numbers can add", "[Number::operator+]") {
+  Number a{"1"};
+  Number b{"1"};
+  Number s = a + b;
+  REQUIRE(s == Number("2"));
+
+  Number c{"1"};
+  Number d{"-1"};
+  s = c + d;
+  REQUIRE(s == Number("0"));
+
+  Number e{"800"};
+  Number f{"800"};
+  s = e + f;
+  REQUIRE(s == Number("1600"));
+
+  Number g{"0.0025"};
+  Number h{"0.0075"};
+  s = g + h;
+  REQUIRE(s == Number("0.01"));
+
+  Number i{"89100"};
+  Number j{"0.001"};
+  s = i + j;
+  REQUIRE(s == Number("89100.001"));
+
+  Number k{"19840000"};
+  Number l{"0.1"};
+  s = k + l;
+  REQUIRE(s == Number("19840000"));
+}
+
+TEST_CASE("Numbers can subtract", "[Number::operator-]") {
+  Number a{"1"};
+  Number b{"1"};
+  Number s = a - b;
+  REQUIRE(s == Number("0"));
+
+  Number c{"1"};
+  Number d{"-1"};
+  s = c - d;
+  REQUIRE(s == Number("2"));
+
+  Number e{"800"};
+  Number f{"715"};
+  s = e - f;
+  REQUIRE(s == Number("85"));
+
+  Number g{"0.0025"};
+  Number h{"0.0075"};
+  s = g - h;
+  REQUIRE(s == Number("-0.005"));
+
+  Number i{"89100"};
+  Number j{"0.001"};
+  s = i - j;
+  REQUIRE(s == Number("89099.999"));
+
+  Number k{"19840000"};
+  Number l{"0.1"};
+  s = k - l;
+  REQUIRE(s == Number("19840000"));
+}

@@ -98,6 +98,46 @@ bool Number::operator>=(Number const &rhs) {
   return *this > rhs || *this == rhs;
 }
 
+Number Number::operator+(Number rhs) {
+  Number sum{};
+  sum.mantissa = this->mantissa;
+  sum.exponent = this->exponent;
+
+  while (sum.exponent > rhs.exponent && rhs.mantissa != 0) {
+    rhs.mantissa /= 10;
+    rhs.exponent += 1;
+  }
+
+  while (sum.exponent < rhs.exponent && sum.mantissa != 0) {
+    sum.mantissa /= 10;
+    sum.exponent += 1;
+  }
+
+  sum.mantissa += rhs.mantissa;
+
+  if (sum.mantissa > Number::MAX_MANTISSA) {
+    sum.mantissa /= 10;
+    sum.exponent += 1;
+  }
+
+  if (sum.mantissa != 0 &&
+      std::abs(sum.mantissa) < Number::MIN_NONZERO_MANTISSA) {
+    sum.mantissa *= 10;
+    sum.exponent -= 1;
+  }
+
+  return sum;
+}
+
+Number Number::operator-() {
+  Number output{};
+  output.mantissa = -this->mantissa;
+  output.exponent = this->exponent;
+  return output;
+}
+
+Number Number::operator-(Number rhs) { return *this + (-rhs); }
+
 string Number::toString() {
   string out = "";
   out += std::to_string(this->mantissa);

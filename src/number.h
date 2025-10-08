@@ -14,6 +14,8 @@ using std::string;
 class Number {
 public:
   static const int MAX_DIGITS = 8;
+  static const int MAX_MANTISSA = 99999999;
+  static const int MIN_NONZERO_MANTISSA = 10000000;
 
   int32_t mantissa{0};
   int16_t exponent{0};
@@ -29,4 +31,9 @@ public:
   bool operator<=(Number const &rhs);
   bool operator>(Number const &rhs);
   bool operator>=(Number const &rhs);
+
+  Number operator+(Number rhs);
+  Number operator-(Number rhs);
+
+  Number operator-();
 };
