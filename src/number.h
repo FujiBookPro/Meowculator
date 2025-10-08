@@ -22,4 +22,11 @@ public:
   Number(string s);
 
   string toString();
+
+  bool operator==(Number const &rhs);
+  bool operator!=(Number const &rhs);
+  bool operator<(Number const &rhs);
+  bool operator<=(Number const &rhs);
+  bool operator>(Number const &rhs);
+  bool operator>=(Number const &rhs);
 };

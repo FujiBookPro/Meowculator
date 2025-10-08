@@ -77,3 +77,74 @@ TEST_CASE("Numbers can convert to strings", "[Number::toString]") {
   Number h("130000000000000");
   REQUIRE(h.toString() == "1.3000000x10^14");
 }
+
+TEST_CASE("Numbers can check equality",
+          "[Number::operator==, Number::operator!=]") {
+  Number a{"11"};
+  Number b{"11"};
+  REQUIRE(a == b);
+
+  Number c{"11"};
+  Number d{"12"};
+  REQUIRE(c != d);
+
+  Number e{"0.5"};
+  Number f{"5"};
+  REQUIRE(e != f);
+}
+
+TEST_CASE("Numbers can compare non-inclusively",
+          "[Number::operator<, Number::operator>]") {
+  Number a{"37"};
+  Number b{"15"};
+  REQUIRE(a > b);
+  REQUIRE(b < a);
+
+  Number c{"120"};
+  Number d{"-120"};
+  REQUIRE(c > d);
+  REQUIRE(d < c);
+
+  Number e{"2.5"};
+  Number f{"0.25"};
+  REQUIRE(e > f);
+  REQUIRE(f < e);
+
+  Number g{"-82"};
+  Number h{"-84"};
+  REQUIRE(g > h);
+  REQUIRE(h < g);
+
+  Number i{"44"};
+  Number j{"44"};
+  REQUIRE_FALSE(i > j);
+  REQUIRE_FALSE(i < j);
+}
+
+TEST_CASE("Numbers can compare inclusively",
+          "[Number::operator<=, Number::operator>=]") {
+  Number a{"85"};
+  Number b{"23"};
+  REQUIRE(a >= b);
+  REQUIRE(b <= a);
+
+  Number c{"8900"};
+  Number d{"-8900"};
+  REQUIRE(c >= d);
+  REQUIRE(d <= c);
+
+  Number e{"543"};
+  Number f{"0.540"};
+  REQUIRE(e >= f);
+  REQUIRE(f <= e);
+
+  Number g{"-782"};
+  Number h{"-790"};
+  REQUIRE(g >= h);
+  REQUIRE(h <= g);
+
+  Number i{"0.00007"};
+  Number j{"0.00007"};
+  REQUIRE_FALSE(i > j);
+  REQUIRE_FALSE(i < j);
+}

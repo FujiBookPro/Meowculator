@@ -62,6 +62,42 @@ Number::Number(string s) {
   this->mantissa *= is_negative ? -1 : 1;
 }
 
+bool Number::operator==(Number const &rhs) {
+  return this->mantissa == rhs.mantissa && this->exponent == rhs.exponent;
+}
+
+bool Number::operator!=(Number const &rhs) { return !(*this == rhs); }
+
+bool Number::operator<(Number const &rhs) {
+  if (this->exponent == rhs.exponent) {
+    return this->mantissa < rhs.mantissa;
+  } else if ((this->mantissa > 0 && rhs.mantissa > 0) ||
+             (this->mantissa < 0 && rhs.mantissa < 0)) {
+    return this->exponent < rhs.exponent;
+  } else {
+    return this->mantissa < rhs.mantissa;
+  }
+}
+
+bool Number::operator<=(Number const &rhs) {
+  return *this < rhs || *this == rhs;
+}
+
+bool Number::operator>(Number const &rhs) {
+  if (this->exponent == rhs.exponent) {
+    return this->mantissa > rhs.mantissa;
+  } else if ((this->mantissa > 0 && rhs.mantissa > 0) ||
+             (this->mantissa < 0 && rhs.mantissa < 0)) {
+    return this->exponent > rhs.exponent;
+  } else {
+    return this->mantissa > rhs.mantissa;
+  }
+}
+
+bool Number::operator>=(Number const &rhs) {
+  return *this > rhs || *this == rhs;
+}
+
 string Number::toString() {
   string out = "";
   out += std::to_string(this->mantissa);
