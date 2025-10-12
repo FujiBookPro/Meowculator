@@ -34,6 +34,7 @@ public:
 
   Number operator+(Number rhs);
   Number operator-(Number rhs);
+  Number operator*(Number rhs);
 
   Number operator-();
 };

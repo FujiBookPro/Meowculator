@@ -6,9 +6,9 @@
 using std::string;
 
 int main() {
-  Number a("0.0025");
-  Number b("0.0075");
-  Number s = a - b;
+  Number a{"1493.8295"};
+  Number b{"3.84921"};
+  Number s = a * b;
   std::cout << a.toString() << "\n";
   std::cout << b.toString() << "\n";
   std::cout << s.toString() << "\n";

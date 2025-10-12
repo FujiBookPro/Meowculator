@@ -138,6 +138,50 @@ Number Number::operator-() {
 
 Number Number::operator-(Number rhs) { return *this + (-rhs); }
 
+Number Number::operator*(Number rhs) {
+  Number output{};
+
+  int32_t mantissaA = this->mantissa;
+  int32_t mantissaB = rhs.mantissa;
+
+  int digitsRemoved = 0;
+
+  while (digitsRemoved < 7 && mantissaA % 10 == 0) {
+    mantissaA /= 10;
+    digitsRemoved += 1;
+  }
+
+  while (digitsRemoved < 7 && mantissaB % 10 == 0) {
+    mantissaB /= 10;
+    digitsRemoved += 1;
+  }
+
+  while (digitsRemoved < 7) {
+    if (mantissaA > mantissaB) {
+      mantissaA /= 10;
+      digitsRemoved += 1;
+    } else if (mantissaA < mantissaB) {
+      mantissaB /= 10;
+      digitsRemoved += 1;
+    } else {
+      mantissaA /= 10;
+      digitsRemoved += 1;
+    }
+  }
+
+  output.mantissa = mantissaA * mantissaB;
+  output.exponent = this->exponent + rhs.exponent;
+
+  if (output.mantissa == 0) {
+    output.exponent = 0;
+  } else if (std::abs(output.mantissa) > Number::MAX_MANTISSA) {
+    output.mantissa /= 10;
+    output.exponent += 1;
+  }
+
+  return output;
+}
+
 string Number::toString() {
   string out = "";
   out += std::to_string(this->mantissa);

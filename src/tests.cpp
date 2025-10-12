@@ -212,3 +212,35 @@ TEST_CASE("Numbers can subtract", "[Number::operator-]") {
   s = k - l;
   REQUIRE(s == Number("19840000"));
 }
+
+TEST_CASE("Numbers can multiply", "[Number::operator*]") {
+  Number a{"0"};
+  Number b{"10.78"};
+  Number s = a * b;
+  REQUIRE(s == Number("0"));
+
+  Number c{"1"};
+  Number d{"576.3365"};
+  s = c * d;
+  REQUIRE(s == Number("576.3365"));
+
+  Number e{"7.1873"};
+  Number f{"5"};
+  s = e * f;
+  REQUIRE(s == Number("35.9365"));
+
+  Number g{"8.1109"};
+  Number h{"-0.937"};
+  s = g * h;
+  REQUIRE(s == Number("-7.5999133"));
+
+  Number i{"-300.001"};
+  Number j{"-62"};
+  s = i * j;
+  REQUIRE(s == Number("18600.062"));
+
+  Number k{"0.000005"};
+  Number l{"0.0112"};
+  s = k * l;
+  REQUIRE(s == Number("0.000000056"));
+}
